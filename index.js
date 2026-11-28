@@ -1,28 +1,51 @@
 const navToggle = document.querySelector('.nav-toggle');
 const navLinks = document.querySelector('.nav-links');
 
+const openMobileMenu = () => {
+  navLinks?.classList.add('open');
+  navToggle?.classList.add('open');
+  document.body.classList.add('menu-open');
+  if (navLinks) {
+    navLinks.style.position = 'fixed';
+    navLinks.style.inset = '0';
+    navLinks.style.width = '100%';
+    navLinks.style.height = '100dvh';
+    navLinks.style.zIndex = '1050';
+    navLinks.style.opacity = '1';
+    navLinks.style.visibility = 'visible';
+    navLinks.style.transform = 'none';
+    navLinks.style.pointerEvents = 'auto';
+  }
+  navToggle?.setAttribute('aria-expanded', 'true');
+  navToggle?.setAttribute('aria-label', 'Close menu');
+};
+
+const closeMobileMenu = () => {
+  navLinks?.classList.remove('open');
+  navToggle?.classList.remove('open');
+  document.body.classList.remove('menu-open');
+  if (navLinks) {
+    navLinks.style.removeProperty('opacity');
+    navLinks.style.removeProperty('visibility');
+    navLinks.style.removeProperty('transform');
+    navLinks.style.removeProperty('pointer-events');
+  }
+  navToggle?.setAttribute('aria-expanded', 'false');
+  navToggle?.setAttribute('aria-label', 'Open menu');
+};
+
 navToggle?.addEventListener('click', () => {
-  const isOpen = navLinks.classList.toggle('open');
-  navToggle.classList.toggle('open', isOpen);
-  navToggle.setAttribute('aria-expanded', String(isOpen));
-  navToggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+  if (navLinks?.classList.contains('open')) closeMobileMenu();
+  else openMobileMenu();
 });
 
 document.querySelectorAll('.nav-links a').forEach((link) => {
-  link.addEventListener('click', () => {
-    navLinks.classList.remove('open');
-    navToggle?.classList.remove('open');
-    navToggle?.setAttribute('aria-expanded', 'false');
-    navToggle?.setAttribute('aria-label', 'Open menu');
-  });
+  link.addEventListener('click', closeMobileMenu);
 });
 
 document.addEventListener('keydown', (event) => {
   if (event.key === 'Escape' && navLinks?.classList.contains('open')) {
-    navLinks.classList.remove('open');
-    navToggle?.classList.remove('open');
-    navToggle?.setAttribute('aria-expanded', 'false');
-    navToggle?.setAttribute('aria-label', 'Open menu');
+    closeMobileMenu();
     navToggle?.focus();
   }
 });
