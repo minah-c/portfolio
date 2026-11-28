@@ -35,6 +35,15 @@
       .hero-copy, .hero-visual, .about-grid > *, .skills-grid > *, .experience-grid > *, .project-grid > *, .activity-grid > *, .contact-grid > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
       .hero-visual { grid-column: 1; }
     }
+    @media (max-width: 760px) {
+        .site-header .nav-links,
+        .nav-links { display: none !important; }
+        .site-header .nav-links.open,
+        .nav-links.open { display: flex !important; }
+        .site-header .nav-contact,
+        .nav-contact,
+        a.nav-contact { display: none !important; }
+      }
   </style>
 </head>
 <body>
