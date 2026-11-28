@@ -28,6 +28,13 @@
         justify-self: end !important;
       }
     }
+    @media (max-width: 760px) {
+      html, body { max-width: 100% !important; overflow-x: hidden !important; }
+      .hero { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; }
+      .about-grid, .skills-grid, .experience-grid, .project-grid, .activity-grid, .contact-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      .hero-copy, .hero-visual, .about-grid > *, .skills-grid > *, .experience-grid > *, .project-grid > *, .activity-grid > *, .contact-grid > * { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
+      .hero-visual { grid-column: 1; }
+    }
   </style>
 </head>
 <body>
